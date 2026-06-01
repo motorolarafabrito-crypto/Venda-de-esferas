@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venda de Esferas</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f5f5f5;
+margin:0;
+padding:20px;
+}
+.container{
+max-width:700px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,.15);
+}
+h1{text-align:center;}
+a.botao{
+display:block;
+text-align:center;
+background:#007bff;
+color:white;
+text-decoration:none;
+padding:14px;
+border-radius:8px;
+margin-bottom:20px;
+font-weight:bold;
+}
+textarea{
+width:100%;
+min-height:140px;
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+box-sizing:border-box;
+}
+button{
+width:100%;
+padding:16px;
+margin-top:20px;
+background:#25D366;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🐉 Venda de Esferas</h1>
+
+<a class="botao" href="https://nullvinateam.com/code" target="_blank">
+🔍 Consultar Códigos dos Dragões
+</a>
+
+<h3>🛒 Dragões que deseja comprar</h3>
+<textarea id="comprar" placeholder="12345 - 200&#10;67890 - 100"></textarea>
+
+<h3>🔄 Dragões que vai usar na troca</h3>
+<textarea id="troca" placeholder="11111 - 200&#10;22222 - 100"></textarea>
+
+<button onclick="enviarWhatsapp()">📲 Enviar Pedido via WhatsApp</button>
+</div>
+
+<script>
+function enviarWhatsapp(){
+let comprar=document.getElementById("comprar").value.trim();
+let troca=document.getElementById("troca").value.trim();
+
+if(!comprar || !troca){
+alert("Preencha os dois campos.");
+return;
+}
+
+let mensagem=`📋 PEDIDO DE TROCA DE ESFERAS
+
+🛒 DRAGÕES DESEJADOS
+
+${comprar}
+
+🔄 DRAGÕES PARA TROCA
+
+${troca}`;
+
+window.open(
+`https://wa.me/5579998731139?text=${encodeURIComponent(mensagem)}`,
+"_blank"
+);
+}
+</script>
+</body>
+</html>
